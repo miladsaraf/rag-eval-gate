@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-eval-gate"
+version = "0.5.0"
+description = "Zero-dependency RAG grounding, numeric-hallucination, and prompt-injection CI gate."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Milad Saraf", email = "info@miladsaraf.com"}]
+keywords = ["rag", "evaluation", "llm", "hallucination", "prompt-injection", "ci", "datanito"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7.4"]
+
+[project.urls]
+Homepage = "https://datanito.com"
+Author = "https://miladsaraf.com"
+Repository = "https://github.com/miladsaraf/rag-eval-gate"
+
+[project.scripts]
+rag-eval-gate = "rag_eval_gate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rag_eval_gate = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
