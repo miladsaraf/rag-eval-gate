@@ -9,6 +9,8 @@
   <img src="https://img.shields.io/badge/stack-Datanito%20AI%20Guardrails-111827?style=flat-square" alt="Datanito AI Guardrails">
 </p>
 
+<p align="center"><b>Deutsch:</b> <a href="docs/de/README.md">Kurzbeschreibung (Deutsch)</a></p>
+
 <p align="center"><b>A CI gate for RAG answers. Fails the build when an answer cites sources that do not exist, states numbers the sources never contained, or when a retrieved chunk tries to give the model orders.</b></p>
 
 ## Why

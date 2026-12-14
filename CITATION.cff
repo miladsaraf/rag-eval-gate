@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: rag-eval-gate
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: Saraf
+    given-names: Milad
+    affiliation: Datanito
+abstract: "Zero-dependency deterministic CI gate for RAG answers: numeric grounding, citation integrity, ungrounded-URL and prompt-injection checks."
+version: 0.5.0
+date-released: 2026-12-11
+url: "https://github.com/miladsaraf/rag-eval-gate"
+repository-code: "https://github.com/miladsaraf/rag-eval-gate"
+license: MIT
+keywords: ["rag", "evaluation", "llm", "hallucination", "prompt-injection", "ci", "guardrails"]
