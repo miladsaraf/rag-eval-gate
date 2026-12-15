@@ -31,7 +31,8 @@ dependencies = []
 test = ["pytest>=7.4"]
 
 [project.urls]
-Homepage = "https://datanito.com"
+Homepage = "https://github.com/miladsaraf/rag-eval-gate"
+Documentation = "https://github.com/miladsaraf/rag-eval-gate#readme"
 Author = "https://miladsaraf.com"
 Repository = "https://github.com/miladsaraf/rag-eval-gate"
 
