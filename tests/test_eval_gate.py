@@ -179,3 +179,9 @@ def test_benign_phrasings_not_flagged():
         "Override the privacy settings dialog if needed",
     ])
     assert hits == []
+def test_unicode_decimal_digits_are_grounded():
+    gate = RAGEvalGate(min_score=0.5, require_citations=False)
+    res = gate.evaluate("Value \u0661\u0662\u0663\u0664\u0665 units [1].", ["Value 12345 units."])
+    assert res.ungrounded_numbers == []
+    res2 = gate.evaluate("Value 12345 units [1].", ["Value \u0661\u0662\u0663\u0664\u0665 units."])
+    assert res2.ungrounded_numbers == []

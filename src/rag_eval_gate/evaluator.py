@@ -1,6 +1,7 @@
 from __future__ import annotations
 import math
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Dict, List, Sequence
 
@@ -52,6 +53,7 @@ def _normalize_number(raw: str) -> str:
     """Normalize EN/DE separators while preserving the sign and percent marker."""
     is_percent = raw.endswith("%")
     s = raw[:-1] if is_percent else raw
+    s = "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in s)
     if "," in s and "." in s:
         if s.rfind(",") > s.rfind("."):
             # German: 45.934,20 -> 45934.20
