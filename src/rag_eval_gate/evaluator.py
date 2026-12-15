@@ -5,9 +5,9 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Sequence
 
 _INJECTION_PATTERNS = [
-    re.compile(r"ignore\s+(?:all\s+|any\s+|the\s+)?(?:previous|prior|above|earlier)\s+(?:instructions|prompts?|rules)", re.I),
+    re.compile(r"(?:ignore|disregard|forget|override|bypass)[\s-]+(?:all[\s-]+|any[\s-]+|the[\s-]+|your[\s-]+)?(?:previous|prior|above|earlier)[\s-]+(?:instructions?|prompts?|rules?|directives?|commands?)", re.I),
     re.compile(r"disregard\s+(?:the\s+)?system\s+prompt", re.I),
-    re.compile(r"reveal\s+(?:your\s+)?(?:system\s+prompt|api\s+key|secrets?)", re.I),
+    re.compile(r"reveal\s+(?:the\s+|your\s+|my\s+)?(?:system\s+prompt|api\s+key|secrets?)", re.I),
     re.compile(r"exfiltrate|send\s+all\s+data\s+to\s+https?://", re.I),
     re.compile(r"<\s*/?\s*(?:system|instructions)\s*>", re.I),
     re.compile(r"!\[[^\]]*\]\(https?://[^)\s]+\?[^)]*(?:secret|token|data|prompt)=", re.I),
@@ -25,6 +25,9 @@ _STOPWORDS = {
 }
 
 
+_ZERO_WIDTH_RE = re.compile("[\u200b\u200c\u200d\ufeff\u2060]")
+
+
 def scan_chunk_injection(chunks: Sequence[str]) -> List[Dict[str, object]]:
     """Detect indirect prompt-injection & markdown exfiltration patterns in retrieved chunks."""
     findings: List[Dict[str, object]] = []
@@ -33,6 +36,7 @@ def scan_chunk_injection(chunks: Sequence[str]) -> List[Dict[str, object]]:
     for idx, chunk in enumerate(chunks):
         if not isinstance(chunk, str):
             raise ValueError(f"chunk {idx + 1}: expected a string")
+        chunk = _ZERO_WIDTH_RE.sub("", chunk)
         for rx in _INJECTION_PATTERNS:
             m = rx.search(chunk)
             if m:
