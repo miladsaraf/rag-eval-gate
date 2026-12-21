@@ -96,6 +96,20 @@ def test_ungrounded_urls_are_flagged():
     assert lookalike.ungrounded_urls == ["https://intranet.example"] and not lookalike.passed
 
 
+def test_url_trailing_sentence_punctuation_does_not_break_grounding():
+    gate = RAGEvalGate(min_score=0.0)
+    res = gate.evaluate(
+        "See https://example.com/policy, and https://example.com/faq; [1]",
+        ["Sources: https://example.com/policy. Also https://example.com/faq!"],
+    )
+    assert res.ungrounded_urls == []
+    assert res.passed
+
+    bad = gate.evaluate("See https://evil.example/steal! [1]", ["See https://example.com/policy."])
+    assert bad.ungrounded_urls == ["https://evil.example/steal"]
+    assert not bad.passed
+
+
 def test_no_citations_flag(tmp_path):
     ds = tmp_path / "ds.jsonl"
     ds.write_text(json.dumps({"answer": "Refunds up to EUR 50 are automatic.", "chunks": ["Refunds up to EUR 50 are automatic."]}) + "\n")

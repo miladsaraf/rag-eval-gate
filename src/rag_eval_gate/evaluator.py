@@ -88,6 +88,11 @@ def _numbers(text: str) -> Dict[str, str]:
 _URL = re.compile(r"https?://[^\s)\]\"'>]+")
 
 
+def _normalize_url(url: str) -> str:
+    """Drop sentence punctuation that the URL pattern cannot distinguish from the URL."""
+    return url.rstrip(".,;:!?")
+
+
 @dataclass
 class EvalResult:
     score: float
@@ -127,8 +132,8 @@ class RAGEvalGate:
         if ungrounded_nums:
             notes.append("Ungrounded number(s) not found in sources: " + ", ".join(ungrounded_nums))
 
-        source_urls = {u.rstrip(".") for u in _URL.findall(source_text)}
-        ungrounded_urls = sorted({u for u in _URL.findall(answer) if u.rstrip(".") not in source_urls})
+        source_urls = {_normalize_url(u) for u in _URL.findall(source_text)}
+        ungrounded_urls = sorted({_normalize_url(u) for u in _URL.findall(answer) if _normalize_url(u) not in source_urls})
         if ungrounded_urls:
             notes.append("URL(s) in the answer not present in sources: " + ", ".join(ungrounded_urls))
 
