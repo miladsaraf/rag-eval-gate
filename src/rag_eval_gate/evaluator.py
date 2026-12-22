@@ -76,10 +76,12 @@ def _normalize_number(raw: str) -> str:
 
 
 def _numbers(text: str) -> Dict[str, str]:
-    """Return {normalized: raw} for signed numbers outside [N] citation brackets."""
+    """Return {normalized: raw} for signed numbers and ISO dates outside [N] citation brackets."""
     cleaned = re.sub(r"\[\d+\]", " ", text)
     out: Dict[str, str] = {}
-    number_pattern = r"(?<!\w-)(?<!\w\+)(?<!\w)[-+]?\d+(?:[.,]\d+)*%?(?!\w)"
+    # Match ISO dates as one token first so their components are grounded as a unit
+    # (2026-12-08 must not silently reduce to 2026), then signed numbers.
+    number_pattern = r"(?<!\w)(?:\d{4}-\d{2}-\d{2}(?!\d)|[-+]?\d+(?:[.,]\d+)*%?)(?!\w)"
     for raw in re.findall(number_pattern, cleaned):
         out[_normalize_number(raw)] = raw
     return out
