@@ -138,6 +138,16 @@ def test_date_components_remain_grounded_with_signed_number_support():
     assert result.passed
 
 
+def test_mismatched_hyphenated_date_components_are_flagged():
+    gate = RAGEvalGate(min_score=0.0)
+    result = gate.evaluate(
+        "Dates are 2026-12-08 and 2026-12-09 [1].",
+        ["Dates are 2026-12-08 and 2026-12-10."],
+    )
+    assert result.ungrounded_numbers == ["2026-12-09"]
+    assert not result.passed
+
+
 @pytest.mark.parametrize("threshold", [-0.1, 1.1, math.nan, math.inf, -math.inf])
 def test_invalid_thresholds_are_rejected(threshold):
     with pytest.raises(ValueError, match="min_score"):
