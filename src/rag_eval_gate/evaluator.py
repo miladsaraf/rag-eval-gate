@@ -62,15 +62,15 @@ def _normalize_number(raw: str) -> str:
             # English: 45,934.20 -> 45934.20
             s = s.replace(",", "")
     elif "," in s:
-        # 45,934 (thousands) vs 12,5 (decimal)
+        # 45,934 (thousands) vs 12,5 (decimal); keep leading-zero decimals as decimals
         parts = s.split(",")
-        if len(parts[-1]) == 3 and len(parts[0]) <= 3:
+        if len(parts[-1]) == 3 and len(parts[0]) <= 3 and parts[0].lstrip("+-") != "0":
             s = "".join(parts)
         else:
             s = s.replace(",", ".")
     elif "." in s:
         parts = s.split(".")
-        if len(parts) > 2 or (len(parts[-1]) == 3 and len(parts[0]) <= 3 and len(parts) == 2 and parts[0] != "0"):
+        if len(parts) > 2 or (len(parts[-1]) == 3 and len(parts[0]) <= 3 and len(parts) == 2 and parts[0].lstrip("+-") != "0"):
             s = "".join(parts)
     return s + ("%" if is_percent else "")
 

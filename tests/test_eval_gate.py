@@ -203,6 +203,21 @@ def test_benign_phrasings_not_flagged():
         "Override the privacy settings dialog if needed",
     ])
     assert hits == []
+
+
+def test_leading_zero_decimals_normalize_across_de_en_separators():
+    gate = RAGEvalGate(min_score=0.5)
+    for answer, source in (
+        ("Ratio 0,123 [1].", "Ratio 0.123."),
+        ("Ratio 0.123 [1].", "Ratio 0,123."),
+        ("Delta -0,500 [1].", "Delta -0.500."),
+        ("Delta +0.500 [1].", "Delta +0,500."),
+    ):
+        result = gate.evaluate(answer, [source])
+        assert result.ungrounded_numbers == [], (answer, source, result.ungrounded_numbers)
+        assert result.passed, (answer, source)
+
+
 def test_unicode_decimal_digits_are_grounded():
     gate = RAGEvalGate(min_score=0.5, require_citations=False)
     res = gate.evaluate("Value \u0661\u0662\u0663\u0664\u0665 units [1].", ["Value 12345 units."])
