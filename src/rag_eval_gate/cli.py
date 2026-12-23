@@ -1,9 +1,11 @@
 """CLI for rag-eval-gate (CI/CD, JSON summary & HTML report generator)."""
 from __future__ import annotations
+
 import argparse
 import html
 import json
 import sys
+
 from . import __version__
 from .evaluator import RAGEvalGate
 
