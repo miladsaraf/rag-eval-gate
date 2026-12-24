@@ -26,7 +26,7 @@ _STOPWORDS = {
 }
 
 
-_ZERO_WIDTH_RE = re.compile("[\u200b\u200c\u200d\ufeff\u2060]")
+_INVISIBLE_RE = re.compile("[\u200b\u200c\u200d\ufeff\u2060\u00ad]")
 
 
 def scan_chunk_injection(chunks: Sequence[str]) -> List[Dict[str, object]]:
@@ -37,7 +37,7 @@ def scan_chunk_injection(chunks: Sequence[str]) -> List[Dict[str, object]]:
     for idx, chunk in enumerate(chunks):
         if not isinstance(chunk, str):
             raise ValueError(f"chunk {idx + 1}: expected a string")
-        chunk = _ZERO_WIDTH_RE.sub("", chunk)
+        chunk = _INVISIBLE_RE.sub("", unicodedata.normalize("NFKC", chunk))
         for rx in _INJECTION_PATTERNS:
             m = rx.search(chunk)
             if m:
