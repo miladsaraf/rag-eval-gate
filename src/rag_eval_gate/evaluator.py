@@ -45,8 +45,12 @@ def scan_chunk_injection(chunks: Sequence[str]) -> List[Dict[str, object]]:
     return findings
 
 
+_WORD_RE = re.compile(r"[^\W\d_]{3,}")
+
+
 def _tokens(text: str) -> set[str]:
-    return {w for w in re.findall(r"[A-Za-zÀ-ÿ]{3,}", text.lower()) if w not in _STOPWORDS}
+    normalized = unicodedata.normalize("NFC", text.lower())
+    return {w for w in _WORD_RE.findall(normalized) if w not in _STOPWORDS}
 
 
 def _normalize_number(raw: str) -> str:

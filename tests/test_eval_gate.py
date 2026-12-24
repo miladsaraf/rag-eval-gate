@@ -224,3 +224,18 @@ def test_unicode_decimal_digits_are_grounded():
     assert res.ungrounded_numbers == []
     res2 = gate.evaluate("Value 12345 units [1].", ["Value \u0661\u0662\u0663\u0664\u0665 units."])
     assert res2.ungrounded_numbers == []
+
+
+@pytest.mark.parametrize(
+    ("answer", "source"),
+    [
+        ("Договор аренды заключен [1].", "Договор аренды заключен."),
+        ("Η σύμβαση μίσθωσης υπογράφηκε [1].", "Η σύμβαση μίσθωσης υπογράφηκε."),
+    ],
+)
+def test_non_latin_answers_are_scored_by_token_overlap(answer, source):
+    gate = RAGEvalGate(min_score=0.5)
+    result = gate.evaluate(answer, [source])
+    assert result.score == 1.0
+    assert result.passed
+    assert result.ungrounded_numbers == []
