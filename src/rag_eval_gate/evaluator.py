@@ -82,7 +82,7 @@ def _normalize_number(raw: str) -> str:
 
 def _numbers(text: str) -> Dict[str, str]:
     """Return {normalized: raw} for signed numbers and ISO dates outside [N] citation brackets."""
-    cleaned = re.sub(r"\[\d+\]", " ", text)
+    cleaned = _CITATION_RE.sub(" ", text)
     out: Dict[str, str] = {}
     # Match ISO dates as one token first so their components are grounded as a unit
     # (2026-12-08 must not silently reduce to 2026), then signed numbers.
@@ -92,6 +92,7 @@ def _numbers(text: str) -> Dict[str, str]:
     return out
 
 
+_CITATION_RE = re.compile(r"\[\d+\]")
 _URL = re.compile(r"https?://[^\s)\]\"'>]+", re.IGNORECASE)
 
 
@@ -154,8 +155,12 @@ class RAGEvalGate:
         if ungrounded_nums:
             notes.append("Ungrounded number(s) not found in sources: " + ", ".join(ungrounded_nums))
 
-        source_urls = {_normalize_url(u) for u in _URL.findall(source_text)}
-        ungrounded_urls = sorted({_normalize_url(u) for u in _URL.findall(answer) if _normalize_url(u) not in source_urls})
+        source_urls = {_normalize_url(u) for u in _URL.findall(_CITATION_RE.sub(" ", source_text))}
+        ungrounded_urls = sorted({
+            _normalize_url(u)
+            for u in _URL.findall(_CITATION_RE.sub(" ", answer))
+            if _normalize_url(u) not in source_urls
+        })
         if ungrounded_urls:
             notes.append("URL(s) in the answer not present in sources: " + ", ".join(ungrounded_urls))
 

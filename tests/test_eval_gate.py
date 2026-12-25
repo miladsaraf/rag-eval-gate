@@ -110,6 +110,19 @@ def test_url_trailing_sentence_punctuation_does_not_break_grounding():
     assert not bad.passed
 
 
+def test_urls_followed_by_inline_citations_stay_grounded():
+    gate = RAGEvalGate(min_score=0.0)
+    for answer in (
+        "See https://example.com/policy[1].",
+        "See https://example.com/policy.[1]",
+    ):
+        res = gate.evaluate(answer, ["See https://example.com/policy."])
+        assert res.ungrounded_urls == [] and res.citation_ok
+    bad = gate.evaluate("See https://evil.example/steal[1].", ["See https://example.com/policy."])
+    assert bad.ungrounded_urls == ["https://evil.example/steal"]
+    assert not bad.passed
+
+
 def test_no_citations_flag(tmp_path):
     ds = tmp_path / "ds.jsonl"
     ds.write_text(json.dumps({"answer": "Refunds up to EUR 50 are automatic.", "chunks": ["Refunds up to EUR 50 are automatic."]}) + "\n")
