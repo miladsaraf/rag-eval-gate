@@ -4,6 +4,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 from typing import Dict, List, Sequence
+from urllib.parse import urlsplit, urlunsplit
 
 _INJECTION_PATTERNS = [
     re.compile(r"(?:ignore|disregard|forget|override|bypass)[\s-]+(?:all[\s-]+|any[\s-]+|the[\s-]+|your[\s-]+)?(?:previous|prior|above|earlier)[\s-]+(?:instructions?|prompts?|rules?|directives?|commands?)", re.I),
@@ -91,12 +92,27 @@ def _numbers(text: str) -> Dict[str, str]:
     return out
 
 
-_URL = re.compile(r"https?://[^\s)\]\"'>]+")
+_URL = re.compile(r"https?://[^\s)\]\"'>]+", re.IGNORECASE)
 
 
 def _normalize_url(url: str) -> str:
-    """Drop sentence punctuation that the URL pattern cannot distinguish from the URL."""
-    return url.rstrip(".,;:!?")
+    """Drop sentence punctuation and lowercase the scheme and hostname (RFC 3986)."""
+    url = url.rstrip(".,;:!?")
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return url
+    if not parts.scheme or not parts.netloc:
+        return url
+    userinfo, at, hostport = parts.netloc.rpartition("@")
+    if hostport.startswith("["):
+        end = hostport.find("]")
+        host, suffix = (hostport[:end + 1], hostport[end + 1:]) if end != -1 else (hostport, "")
+    else:
+        host, colon, port = hostport.partition(":")
+        suffix = colon + port
+    netloc = (userinfo + at if at else "") + host.lower() + suffix
+    return urlunsplit((parts.scheme.lower(), netloc, parts.path, parts.query, parts.fragment))
 
 
 @dataclass

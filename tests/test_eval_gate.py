@@ -247,3 +247,17 @@ def test_non_latin_answers_are_scored_by_token_overlap(answer, source):
     assert result.score == 1.0
     assert result.passed
     assert result.ungrounded_numbers == []
+
+
+def test_url_scheme_and_host_are_case_insensitive():
+    gate = RAGEvalGate(min_score=0.0, require_citations=False)
+    assert gate.evaluate("See HTTPS://EXAMPLE.COM/Policy", ["See https://example.com/Policy."]).passed
+    assert gate.evaluate("See https://example.com/Policy", ["See HTTPS://EXAMPLE.COM/Policy."]).passed
+
+    mismatch = gate.evaluate("See https://example.com/policy", ["See https://example.com/Policy."])
+    assert mismatch.ungrounded_urls == ["https://example.com/policy"]
+    assert not mismatch.passed
+
+    uppercase = gate.evaluate("See HTTPS://EVIL.EXAMPLE/Policy", ["See https://example.com/Policy."])
+    assert uppercase.ungrounded_urls == ["https://evil.example/Policy"]
+    assert not uppercase.passed
