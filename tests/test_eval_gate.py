@@ -247,6 +247,18 @@ def test_unicode_decimal_digits_are_grounded():
     assert res2.ungrounded_numbers == []
 
 
+def test_numbers_adjacent_to_cjk_characters_are_grounded():
+    gate = RAGEvalGate(min_score=0.0, require_citations=False)
+    ok = gate.evaluate("价格是100元。", ["价格是100元。"])
+    assert ok.passed and ok.ungrounded_numbers == []
+    bad = gate.evaluate("价格是100元。", ["价格是50元。"])
+    assert bad.ungrounded_numbers == ["100"]
+    assert not bad.passed
+    year = gate.evaluate("2026年发布。", ["2025年发布。"])
+    assert year.ungrounded_numbers == ["2026"]
+    assert not year.passed
+
+
 @pytest.mark.parametrize(
     ("answer", "source"),
     [
