@@ -86,7 +86,7 @@ def _numbers(text: str) -> Dict[str, str]:
     out: Dict[str, str] = {}
     # Match ISO dates as one token first so their components are grounded as a unit
     # (2026-12-08 must not silently reduce to 2026), then signed numbers.
-    number_pattern = r"(?<!\w)(?:\d{4}-\d{2}-\d{2}(?!\d)|[-+]?\d+(?:[.,]\d+)*%?)(?!\w)"
+    number_pattern = r"(?<![A-Za-z0-9_])(?:\d{4}-\d{2}-\d{2}(?!\d)|[-+]?\d+(?:[.,]\d+)*%?)(?![A-Za-z0-9_])"
     for raw in re.findall(number_pattern, cleaned):
         out[_normalize_number(raw)] = raw
     return out
