@@ -239,6 +239,24 @@ def test_leading_zero_decimals_normalize_across_de_en_separators():
         assert result.passed, (answer, source)
 
 
+def test_dotted_versions_and_ip_fragments_are_not_flattened_to_digits():
+    gate = RAGEvalGate(min_score=0.0, require_citations=False)
+    for answer, source in (
+        ("Version 1.2.3 [1].", "Value 123."),
+        ("Value 123 [1].", "Version 1.2.3."),
+        ("IP 10.0.0.1 [1].", "Number 10001."),
+        ("Number 10001 [1].", "IP 10.0.0.1."),
+    ):
+        result = gate.evaluate(answer, [source])
+        assert result.ungrounded_numbers, (answer, source)
+        assert not result.passed, (answer, source)
+
+    grounded = gate.evaluate("Version 1.2.3 [1].", ["Version 1.2.3."])
+    assert grounded.ungrounded_numbers == [] and grounded.passed
+    grouped = gate.evaluate("Revenue 1.234.567 EUR [1].", ["Revenue 1234567 EUR."])
+    assert grouped.ungrounded_numbers == [] and grouped.passed
+
+
 def test_unicode_decimal_digits_are_grounded():
     gate = RAGEvalGate(min_score=0.5, require_citations=False)
     res = gate.evaluate("Value \u0661\u0662\u0663\u0664\u0665 units [1].", ["Value 12345 units."])

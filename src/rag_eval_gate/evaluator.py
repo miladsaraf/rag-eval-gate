@@ -74,9 +74,11 @@ def _normalize_number(raw: str) -> str:
         else:
             s = s.replace(",", ".")
     elif "." in s:
-        parts = s.split(".")
-        if len(parts) > 2 or (len(parts[-1]) == 3 and len(parts[0]) <= 3 and len(parts) == 2 and parts[0].lstrip("+-") != "0"):
-            s = "".join(parts)
+        # Only strip dots that form valid thousands groups (1.234 / 12.345.678).
+        # Dotted versions and IPv4 addresses (1.2.3 / 10.0.0.1) must stay distinct.
+        magnitude = s.lstrip("+-")
+        if re.fullmatch(r"[1-9][0-9]{0,2}(?:\.[0-9]{3})+", magnitude):
+            s = s.replace(".", "")
     return s + ("%" if is_percent else "")
 
 
