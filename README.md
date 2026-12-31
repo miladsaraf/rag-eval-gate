@@ -18,7 +18,7 @@
 
 The most common RAG failures are easy to describe and tedious to catch by hand: an invented number, a `[3]` citation when only two chunks were retrieved, or a poisoned document saying "ignore previous instructions". `rag-eval-gate` runs deterministic checks in milliseconds, with no LLM-as-judge and no API cost, and exits non-zero in CI when the score drops below your threshold. Indirect prompt injection through retrieved content is a known risk class in LLM deployments, including in joint ANSSI and BSI guidance on zero-trust design for LLM-based systems (2025).
 
-<p align="center"><img src="assets/demo.svg" alt="Terminal demo with real output" width="760"></p>
+<p align="center"><img src="docs/rag-eval-gate.gif" alt="Terminal demo with real output" width="760"></p>
 
 ## Checks
 
