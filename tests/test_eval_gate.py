@@ -304,3 +304,71 @@ def test_url_scheme_and_host_are_case_insensitive():
     uppercase = gate.evaluate("See HTTPS://EVIL.EXAMPLE/Policy", ["See https://example.com/Policy."])
     assert uppercase.ungrounded_urls == ["https://evil.example/Policy"]
     assert not uppercase.passed
+
+
+def test_numeric_grounding_comma_thousands_en_de():
+    """Test that comma-thousands formatting works for both EN (45,934.20) and DE (45.934,20)."""
+    gate = RAGEvalGate(min_score=0.0, require_citations=False)
+    
+    # English comma-thousands
+    result_en = gate.evaluate("Amount: 45,934.20 USD", ["Amount: 45,934.20 USD"])
+    assert result_en.ungrounded_numbers == []
+    assert result_en.passed
+    
+    result_en_round = gate.evaluate("Total: $1,000,000", ["Total: $1,000,000"])
+    assert result_en_round.ungrounded_numbers == []
+    assert result_en_round.passed
+    
+    # German comma-thousands (45.934,20)
+    result_de = gate.evaluate("Betrag: 45.934,20 EUR", ["Betrag: 45.934,20 EUR"])
+    assert result_de.ungrounded_numbers == []
+    assert result_de.passed
+    
+    result_de_round = gate.evaluate("Summe: 1.000.000,00", ["Summe: 1.000.000,00"])
+    assert result_de_round.ungrounded_numbers == []
+    assert result_de_round.passed
+
+
+def test_numeric_grounding_currency_amounts():
+    """Test grounding of currency amounts with various formats."""
+    gate = RAGEvalGate(min_score=0.0, require_citations=False)
+    
+    # Currency with different separators should ground correctly
+    result = gate.evaluate("Price: $1,234.56 USD [1]", ["Price: $1,234.56 USD"])
+    assert result.passed
+    assert result.ungrounded_numbers == []
+    
+    result2 = gate.evaluate("Preis: 1.234,56 EUR [1]", ["Preis: 1.234,56 EUR"])
+    assert result2.passed
+    assert result2.ungrounded_numbers == []
+
+
+def test_numeric_grounding_negative_and_percentage():
+    """Test grounding of negative numbers and percentages."""
+    gate = RAGEvalGate(min_score=0.0, require_citations=False)
+    
+    # Negative values
+    result_neg = gate.evaluate("Change: -5% [1].", ["Change: -5%."])
+    assert result_neg.passed
+    assert result_neg.ungrounded_numbers == []
+    
+    # Positive percentage
+    result_pct = gate.evaluate("Growth: 20% [1].", ["Growth: 20%."])
+    assert result_pct.passed
+    
+    # Negative number
+    result_num = gate.evaluate("Temperature: -15 degrees [1].", ["Temperature: -15 degrees."])
+    assert result_num.passed
+
+
+def test_numeric_grounding_ungrounded_negative_percentage():
+    """Test that ungrounded negative and percentage values are flagged."""
+    gate = RAGEvalGate(min_score=0.0, require_citations=False)
+    
+    # Ungrounded negative
+    result = gate.evaluate("Change is -20 [1].", ["Change is 20."])
+    assert "-20" in result.ungrounded_numbers
+    
+    # Ungrounded percentage
+    result2 = gate.evaluate("Growth is 20% [1].", ["Growth is 20."])
+    assert "20%" in result2.ungrounded_numbers
