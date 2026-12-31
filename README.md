@@ -42,10 +42,10 @@ pip install git+https://github.com/miladsaraf/rag-eval-gate.git
 from rag_eval_gate import RAGEvalGate
 
 gate = RAGEvalGate(min_score=0.60, require_citations=True)
-chunks = ["In 2026, the EU Blue Card IT specialist minimum salary is EUR 45,934.20."]
+chunks = ["The uncompressed dataset export is 45,934.20 MB."]
 
-assert gate.evaluate("The minimum salary is EUR 45,934.20 [1].", chunks).passed
-bad = gate.evaluate("The minimum salary is EUR 75,000 [1].", chunks)
+assert gate.evaluate("The dataset export is 45,934.20 MB [1].", chunks).passed
+bad = gate.evaluate("The dataset export is 75,000 MB [1].", chunks)
 print(bad.passed, bad.ungrounded_numbers)   # False ['75,000']
 ```
 
