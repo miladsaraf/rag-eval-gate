@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.jpg" alt="rag-eval-gate von Datanito — deterministisches RAG-Grounding- und Injektions-Gate" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/miladsaraf/rag-eval-gate/main/assets/banner.jpg" alt="rag-eval-gate von Datanito — deterministisches RAG-Grounding- und Injektions-Gate" width="100%"></p>
 
 <p align="center">
   <a href="https://github.com/miladsaraf/rag-eval-gate/actions/workflows/ci.yml"><img src="https://github.com/miladsaraf/rag-eval-gate/actions/workflows/ci.yml/badge.svg" alt="tests"></a>
@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/stack-Datanito%20AI%20Guardrails-111827?style=flat-square" alt="Datanito AI Guardrails">
 </p>
 
-<p align="center"><a href="README.md">English</a> | <a href="README.de.md">Deutsch</a></p>
+<p align="center"><a href="https://github.com/miladsaraf/rag-eval-gate/blob/main/README.md">English</a> | <a href="https://github.com/miladsaraf/rag-eval-gate/blob/main/README.de.md">Deutsch</a></p>
 
 <p align="center"><b>Ein CI-Gate für RAG-Antworten. Es lässt den Build fehlschlagen, wenn eine Antwort Quellen zitiert, die nicht existieren, Zahlen nennt, die in keiner Quelle enthalten waren, oder wenn ein abgerufener Chunk dem Modell Anweisungen erteilen will. Für EU-, US- und globale Enterprise-KI-Deployments.</b></p>
 
@@ -18,7 +18,7 @@
 
 Die häufigsten RAG-Fehler sind leicht zu beschreiben und mühsam von Hand zu finden: eine erfundene Zahl, ein `[3]`-Zitat, wenn nur zwei Chunks abgerufen wurden, oder ein vergiftetes Dokument mit der Aufforderung „ignore previous instructions“. `rag-eval-gate` führt deterministische Prüfungen in Millisekunden aus — ohne LLM-as-Judge und ohne API-Kosten — und beendet den CI-Lauf mit einem Fehlercode ungleich null, sobald der Score unter Ihren Schwellenwert fällt. Indirekte Prompt-Injektion über abgerufene Inhalte ist eine bekannte Risikoklasse in LLM-Deployments, unter anderem in der gemeinsamen ANSSI- und BSI-Leitlinie zum Zero-Trust-Design für LLM-basierte Systeme (2025).
 
-<p align="center"><img src="assets/demo.svg" alt="Terminal-Demo mit echter Ausgabe" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/miladsaraf/rag-eval-gate/main/assets/demo.svg" alt="Terminal-Demo mit echter Ausgabe" width="760"></p>
 
 ## Prüfungen
 
@@ -33,7 +33,7 @@ Die häufigsten RAG-Fehler sind leicht zu beschreiben und mühsam von Hand zu fi
 ## Installation
 
 ```bash
-pip install git+https://github.com/miladsaraf/rag-eval-gate.git
+pip install rag-grounding-gate
 ```
 
 ## Schnellstart
@@ -61,7 +61,7 @@ echo $?                                      # 1 when any case fails, 2 on inval
 GitHub-Actions-Schritt:
 
 ```yaml
-- run: pip install git+https://github.com/miladsaraf/rag-eval-gate.git
+- run: pip install rag-grounding-gate
 - run: rag-eval-gate check tests/rag_eval.jsonl --min-score 0.6
 ```
 
@@ -75,7 +75,7 @@ GitHub-Actions-Schritt:
 
 ## Teil von Datanito
 
-<p align="center"><img src="assets/flow.svg" alt="Datanito AI Guardrails" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/miladsaraf/rag-eval-gate/main/assets/flow.svg" alt="Datanito AI Guardrails" width="100%"></p>
 
 | Schicht | Repository | Was es tut |
 | :-- | :-- | :-- |
@@ -88,5 +88,5 @@ GitHub-Actions-Schritt:
 
 ## Lizenz
 
-MIT. Copyright (c) 2026 [Milad Saraf](https://miladsaraf.com), [Datanito](https://datanito.com). Siehe [LICENSE](LICENSE).
-Fragen und Sicherheitsmeldungen: info@miladsaraf.com (siehe [SECURITY.md](SECURITY.md)).
+MIT. Copyright (c) 2026 [Milad Saraf](https://miladsaraf.com), [Datanito](https://datanito.com). Siehe [LICENSE](https://github.com/miladsaraf/rag-eval-gate/blob/main/LICENSE).
+Fragen und Sicherheitsmeldungen: info@miladsaraf.com (siehe [SECURITY.md](https://github.com/miladsaraf/rag-eval-gate/blob/main/SECURITY.md)).
