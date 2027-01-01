@@ -1,6 +1,7 @@
 <p align="center"><img src="https://raw.githubusercontent.com/miladsaraf/rag-eval-gate/main/assets/banner.jpg" alt="rag-eval-gate by Datanito — deterministic RAG grounding &amp; injection gate" width="100%"></p>
 
 <p align="center">
+  <a href="https://pypi.org/project/rag-grounding-gate/"><img src="https://img.shields.io/pypi/v/rag-grounding-gate?color=3776ab&label=pypi" alt="pypi"></a>
   <a href="https://github.com/miladsaraf/rag-eval-gate/actions/workflows/ci.yml"><img src="https://github.com/miladsaraf/rag-eval-gate/actions/workflows/ci.yml/badge.svg" alt="tests"></a>
   <a href="https://huggingface.co/spaces/datanito/rag-eval-gate-playground"><img src="https://img.shields.io/badge/playground-live-ff9d00?style=flat-square" alt="Playground"></a>
   <img src="https://img.shields.io/badge/version-0.5.0-2563eb?style=flat-square" alt="version">
